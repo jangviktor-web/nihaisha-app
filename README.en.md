@@ -151,6 +151,14 @@ This release adds no new module — it deepens three existing ones: **diagnostic
 - **Verifiable conclusions**: every matched symptom opens to show whether it is a required (★) or a reference (Q) signal for each formula; the result page lists comparable Master Ni cases, and the whole result can be pushed into Ask-Ni-Hai-Xia AI as structured four-examination text.
 - **Honest empty state**: retrieval no longer reports "no lecture content" when the index failed to load — it shows the failure reason, the loaded entry count and the actual query terms.
 
+<div align="center">
+
+![v1.11.35 on device](docs/images/screenshot_v1135_selfcheck.webp)
+
+</div>
+
+Left to right: 1) **What's new dialog** — after installing a build with a new version number, the app lists every change from `changelog.json` instead of a bare "up to date". 2) **Self-check result** — Zhizhu Tang pattern; each basis chip opens to show which formulas that symptom decides, and the button at the bottom carries the structured four examinations straight into Ask-Ni-Hai-Xia AI. 3) **Knowledge home** — the six-meridian cards state the core pulse pattern and the expected recovery window.
+
 <details>
 <summary><b>📁 Screenshots for v1.11.34 and earlier (click to expand)</b></summary>
 
