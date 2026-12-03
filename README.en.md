@@ -138,6 +138,24 @@ Key signup paths, screenshots and common errors: [Free model configuration guide
 
 <div align="center">
 
+**v1.11.35 230 diagnostic rules · 1,278 medical cases · verifiable self-check results**
+
+![v1.11.35 overview](docs/images/screenshot_v1135_overview.webp)
+
+</div>
+
+This release adds no new module — it deepens three existing ones: **diagnostic rules grow from 172 to 230**, **233 original case records are merged in with the four examinations split into their own column**, and **every self-check conclusion can now be verified item by item**.
+
+- **Sharper differentiation**: all 14 clarification groups `kD1`–`kD14` are in place. When two formulas share the same gate, the app now asks the distinguishing question instead of silently taking the first; 21 rules that were unreachable inside the app are live again.
+- **Denser case library**: the four examinations render as 【chief complaint / inquiry / inspection / pulse】, so tongue and pulse findings are no longer pushed out by long histories; card titles are capped at the first sentence plus 20 characters. 15 duplicate groups merged, 119 viewpoint cells filled, all placeholder rows removed.
+- **Verifiable conclusions**: every matched symptom opens to show whether it is a required (★) or a reference (Q) signal for each formula; the result page lists comparable Master Ni cases, and the whole result can be pushed into Ask-Ni-Hai-Xia AI as structured four-examination text.
+- **Honest empty state**: retrieval no longer reports "no lecture content" when the index failed to load — it shows the failure reason, the loaded entry count and the actual query terms.
+
+<details>
+<summary><b>📁 Screenshots for v1.11.34 and earlier (click to expand)</b></summary>
+
+<div align="center">
+
 **v1.11.34 Tianji lectures redesigned · Zi Wei and BaZi charts feed into Ask-Ni-Hai-Xia AI**
 
 ![v1.11.34 Tianji lectures](docs/images/screenshot_v1134_tianji_lectures.webp)
@@ -164,6 +182,8 @@ Bottom row: 4) **BaZi chart** - same chat icon sends the chart for interpretatio
 </div>
 
 Left to right: (1) the "7 of 11 · swipe to switch within this meridian" indicator, wrapping attribute label and bookmark button; (2) the Lecture Notes / Classics entries and the classic-reference list; (3) clinical notes in the four standard bracket sections (point location / treatment rationale / needling & combinations / classical indications), with related formula prescriptions below.
+
+</details>
 
 <details>
 <summary><b>📁 Historical screenshots (v1.11.32 → v1.11.0, newest to oldest) · Click to expand</b></summary>
@@ -397,15 +417,15 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 
 > 🌐 No APK? **[Try the web version — no install →](#user-content-online-web)**
 
-### 📥 Method 1: Download Prebuilt APK (V1.11.34)
+### 📥 Method 1: Download Prebuilt APK (V1.11.35)
 
-[![📦 Universal APK](https://img.shields.io/badge/📦%20Universal%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-release.apk)
+[![📦 Universal APK](https://img.shields.io/badge/📦%20Universal%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-release.apk)
 &nbsp;&nbsp;
-[![📦 arm64‑v8a APK](https://img.shields.io/badge/📦%20arm64‑v8a%20APK-0284CC?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-arm64-v8a-release.apk)
+[![📦 arm64‑v8a APK](https://img.shields.io/badge/📦%20arm64‑v8a%20APK-0284CC?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-arm64-v8a-release.apk)
 &nbsp;&nbsp;
-[![📦 armeabi‑v7a APK](https://img.shields.io/badge/📦%20armeabi‑v7a%20APK-9C27B0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-armeabi-v7a-release.apk)
+[![📦 armeabi‑v7a APK](https://img.shields.io/badge/📦%20armeabi‑v7a%20APK-9C27B0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-armeabi-v7a-release.apk)
 &nbsp;&nbsp;
-[![📦 x86_64 Emulator APK](https://img.shields.io/badge/📦%20x86_64%20Emulator%20APK-1565C0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-x86_64-release.apk)
+[![📦 x86_64 Emulator APK](https://img.shields.io/badge/📦%20x86_64%20Emulator%20APK-1565C0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-x86_64-release.apk)
 
 | Package | Recommended for |
 |:---|:---|
@@ -413,6 +433,29 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 | arm64‑v8a | Newer 64-bit phones, smaller |
 | armeabi‑v7a | Older 32-bit devices |
 | x86_64 | Emulators / virtual machines |
+
+> **V1.11.35 230 diagnostic rules · 1,278 medical cases · verifiable conclusions** (released 2026-12-03)
+>
+> **1. Diagnostic rules: 172 → 230, all 14 clarification groups complete**
+> - **How to use**: Diagnosis tab → "Symptom self-check" → constitutional gate (required) → advanced clues → eleven questions. When one symptom set matches two formulas, the app asks the distinguishing question (loose stools? thirst?) instead of silently picking the first.
+> - **Added this release**: fluid disorders 7, phlegm and propped-up fluid 10, lesser-yin throat pain 5, vomiting, hiccup and diarrhea 7, malaria 4, sores and abscesses 2, cinnamon/twigs/epigastrium variants 5, gynecological miscellaneous 6, lesser-yin counterflow 3, lily disease 6, fire-counterflow and kudzu types 4.
+> - **Clarification questions**: `kD1`–`kD14` all in place (`kD8`–`kD14` added in this release).
+> - **Rescued rules**: 10 comorbidity checkboxes added, bringing 21 rules back within reach that had only been triggerable from unit tests.
+>
+> **2. Case library: 233 cases added, four examinations split out**
+> - **How to use**: Cases tab → open any record; the four examinations render as 【chief complaint / inquiry / inspection / pulse】.
+> - **Data**: 233 original case records merged with unified formatting, 1,278 usable cases in total; 15 duplicate groups merged, 119 viewpoint cells filled, all "same as above" placeholder rows removed.
+> - **Display**: card titles capped at the first sentence plus 20 characters, so long sentences no longer break the layout.
+>
+> **3. Verifiable self-check conclusions, one tap into AI**
+> - Each matched symptom opens to show whether it is a required (★) or reference (Q) signal for each formula; signals that decide nothing are labelled as such.
+> - The result page lists comparable Master Ni cases (≥2 matching symptoms), with the formula column showing what he actually prescribed.
+> - One tap converts the checklist into structured four-examination text for Ask-Ni-Hai-Xia AI, with dedicated query terms so boilerplate cannot crowd out symptoms.
+>
+> **4. Retrieval tells the truth**
+> - When Ask-Ni-Hai-Xia AI misses, the app no longer always says "no lecture content": a failed index load now reports its reason, and a healthy load reports the entry count and the actual query terms.
+>
+> See [Release Notes](release_notes/v1.11.35.md).
 
 > **V1.11.34 Tianji redesign, Di Ji travelogue, illustrated charts, upgraded AI metaphysics readings, reading progress** (released 2026-11-18)
 >
@@ -458,7 +501,7 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 > See [Release Notes](release_notes/v1.11.33.md).
 
 <details>
-<summary><b>Historical changelog (v1.11.32 and earlier)</b></summary>
+<summary><b>Historical changelog (v1.11.33 and earlier)</b></summary>
 
 > **V1.11.32 Ask Master Ni AI (local lecture retrieval + bring-your-own endpoint) · Symptom self-check · In-answer linking · Formula contraindications in context**
 >

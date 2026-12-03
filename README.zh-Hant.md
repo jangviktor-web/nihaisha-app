@@ -132,6 +132,24 @@
 
 <div align="center">
 
+**v1.11.35 辨證規則擴到 230 條 · 醫案補到 1278 例 · 自查結論可逐條核對**
+
+![v1.11.35 更新總覽](docs/images/screenshot_v1135_overview.webp)
+
+</div>
+
+這一版沒有加新模組，而是把三件既有的事做深：**辨證規則從 172 條補到 230 條**——新增水氣病、痰飲支飲、少陰咽痛、嘔吐噦下利、瘧病、瘡癰、桂枝梔子瀉心變證、婦科雜病、百合病、少陰四逆族等；**醫案補入 233 例原始病案，四診拆成獨立的第 13 欄**；**自查結論可以逐條核對**。
+
+- **辨證更細**：鑑別追問補齊 `kD1`–`kD14` 全 14 組。兩首方條件相同時會追問區分點，而不是默默取第一個；另救活 21 條原先在 App 裡點不出來的死規則。
+- **醫案更實**：四診按【主訴 / 問診 / 望診 / 脈診】四段呈現，脈象與舌象不再被冗長病史擠掉；卡片標題收斂為「首句 + 20 字」，長句不再撐破版面。合併 15 組重複病案，補 119 行「觀點」欄，清掉全部「同上/同前」空記錄。
+- **結論能核對**：自查結論裡每條命中症狀都可以點開，看到它在規則表裡是哪些方的**必選(★)**訊號、哪些方的**參考(Q)**訊號；結果頁給出倪師同類醫案對照，自查結果可一鍵帶結構化四診去問倪師 AI。
+- **檢索說真話**：問倪師 AI 的空狀態不再把「索引沒載入起來」偽裝成「講義裡沒這段」，直接顯示載入失敗原因、已載入條數與實際檢索詞。
+
+<details>
+<summary><b>📁 v1.11.34 及更早版本截圖（點選展開）</b></summary>
+
+<div align="center">
+
 **v1.11.34 天紀講義改版 · 雙排盤接入問倪師AI**
 
 ![v1.11.34 天紀講義](docs/images/screenshot_v1134_tianji_lectures.webp)
@@ -158,6 +176,8 @@
 </div>
 
 從左到右：① 穴位詳情頁頂部「第 7/11 穴 · 左右滑動切換同經絡穴位」與可換行的屬性標籤、收藏按鈕 ② 「講義講解」「古籍原文」入口及點擊後的古籍提及列表 ③ 倪海廈臨床心悟按【倪師主治思路／配穴與針法／主治·書證】分段呈現，下方接關聯穴位處方。
+
+</details>
 
 <details>
 <summary><b>📁 歷史版本截圖（v1.11.32 → v1.11.0，按版本從新到舊）· 點選展開</b></summary>
@@ -391,15 +411,15 @@
 
 > 🌐 不想裝 APK？**[線上網頁版免安裝試用 →](#user-content-online-web)**
 
-### 📥 方式一：下載預編譯 APK（V1.11.34）
+### 📥 方式一：下載預編譯 APK（V1.11.35）
 
-[![📦 通用版 APK](https://img.shields.io/badge/📦%20通用版-安卓安裝包-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-release.apk)
+[![📦 通用版 APK](https://img.shields.io/badge/📦%20通用版-安卓安裝包-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-release.apk)
 &nbsp;&nbsp;
-[![📦 arm64‑v8a APK](https://img.shields.io/badge/📦%20arm64‑v8a-安卓安裝包-0284CC?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-arm64-v8a-release.apk)
+[![📦 arm64‑v8a APK](https://img.shields.io/badge/📦%20arm64‑v8a-安卓安裝包-0284CC?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-arm64-v8a-release.apk)
 &nbsp;&nbsp;
-[![📦 armeabi‑v7a APK](https://img.shields.io/badge/📦%20armeabi‑v7a-安卓安裝包-9C27B0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-armeabi-v7a-release.apk)
+[![📦 armeabi‑v7a APK](https://img.shields.io/badge/📦%20armeabi‑v7a-安卓安裝包-9C27B0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-armeabi-v7a-release.apk)
 &nbsp;&nbsp;
-[![📦 x86_64(虛擬機器)](https://img.shields.io/badge/📦%20x86_64%28虛擬機器%29-安卓安裝包-1565C0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.34/app-x86_64-release.apk)
+[![📦 x86_64(虛擬機器)](https://img.shields.io/badge/📦%20x86_64%28虛擬機器%29-安卓安裝包-1565C0?style=for-the-badge&logo=android&logoColor=white)](https://ghproxy.net/https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-x86_64-release.apk)
 
 | 安裝包 | 適用裝置 |
 |:---|:---|
@@ -407,6 +427,29 @@
 | arm64‑v8a | 新款 64 位手機，體積更小 |
 | armeabi‑v7a | 老舊 32 位裝置 |
 | x86_64 | 安卓模擬器 / 虛擬機器 |
+
+> **V1.11.35 辨證規則擴到 230 條 · 醫案補到 1278 例 · 自查結論可逐條核對**（2026-12-03 發布）
+>
+> **一、辨證規則：172 → 230 條，鑑別追問補齊 14 組**
+> - **怎麼用**：辨證 Tab →「症狀自查」→ 按寒熱總綱（必選）→ 進階線索 → 十一問依次勾選。同一組症狀命中兩首方時，會多問一句區分點（如「有無下利」「口渴與否」），而不是默默取第一個。
+> - **本次補入**：水氣病 7 首、痰飲支飲 10 首、少陰咽痛 5 首、嘔吐噦下利 7 首、瘧病 4 首、瘡癰 2 首、桂枝/梔子/瀉心變證 5 首、婦科雜病 6 首、少陰四逆族 3 首、百合病 6 首、火逆煩躁與葛根類 4 首。
+> - **鑑別追問**：`kD1`–`kD14` 十四組全部就位（本版補齊 `kD8`–`kD14`）。
+> - **救活死規則**：補 10 個兼症勾選項，21 條原先在 App 裡點不出來、只能靠單元測試觸發的規則恢復可達。
+>
+> **二、醫案庫：補入 233 例，四診拆成獨立欄**
+> - **怎麼用**：醫案 Tab → 任意一條，詳情頁四診區按【主訴 / 問診 / 望診 / 脈診】四段呈現。
+> - **數據**：從原始病案補入 233 例並統一排版，可用醫案 1278 例；合併 15 組重複病案，補 119 行「觀點」欄，清掉全部「同上/同前」空記錄。
+> - **顯示**：卡片標題收斂為「首句 + 20 字」，長句不再撐破卡片與詳情頁。
+>
+> **三、自查結論可核對 · 一鍵帶進 AI**
+> - 自查結論裡每條命中症狀都能點開，看到它在規則表裡是哪些方的**必選(★)**訊號、哪些方的**參考(Q)**訊號；兩項都不沾的會明確說明「不決定任何方劑取捨」。
+> - 結果頁給出倪師同類醫案對照（症狀命中 ≥2 項），方劑欄即倪師親開方。
+> - 一鍵把勾選結果寫成結構化四診文本發給「問倪師AI」，並單獨構造檢索詞，模板套話不再擠掉症狀詞位。
+>
+> **四、檢索空狀態說真話**
+> - 問倪師AI 沒命中時，不再一律顯示「沒有命中講義內容」：索引沒載入起來會直接給出失敗原因，載入正常則顯示已載入條數與實際檢索詞。
+>
+> 詳見 [Release Notes](release_notes/v1.11.35.md)。
 
 > **V1.11.34 天紀講義改版 · 地紀遊記 · 盤面圖表化 · 命理AI解讀升級 · 閱讀進度記憶**（2026-11-18 發布）
 >
@@ -452,7 +495,7 @@
 > 詳見 [Release Notes](release_notes/v1.11.33.md)。
 
 <details>
-<summary><b>歷史更新日誌（v1.11.32 及更早）</b></summary>
+<summary><b>歷史更新日誌（v1.11.33 及更早）</b></summary>
 
 > **V1.11.32 問倪師AI（本地講義檢索 + 自配端點）· 症狀自查 · 回答內跳轉 · 類方禁忌進上下文**
 >
