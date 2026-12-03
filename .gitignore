@@ -87,8 +87,14 @@ docs/source/
 # codegraph 语义索引（本地工具产物）
 .codegraph/
 
-# 应用商店上架素材包（本地工作文件）
-apkpure_submission/
+# 应用商店上架素材包（本地工作文件；大图与合规资质材料不入库）
+*_submission/
+
+# 检索诊断/评测临时脚本（tool/_eval/ 为项目内临时区）
+tool/_eval/
+
+# 病名对照候选池：build_disease_alias_index.py 的输出，人工复核后并入 SEEDS
+tool/disease_alias_candidates.tsv
 
 # Python 字节码缓存
 __pycache__/
