@@ -32,7 +32,11 @@
 
 ## 🎬 演示视频
 
-![演示视频](docs/demo.webp)
+| 问倪师 AI · 偏头痛 | 问倪师 AI · 肚子疼 | 经方与条文 |
+| :---: | :---: | :---: |
+| ![偏头痛问诊](docs/demo-1.webp) | ![肚子疼问诊](docs/demo-2.webp) | ![经方与条文](docs/demo-3.webp) |
+| 古籍原文 · 灵枢 | 知识库 · 实用工具 | 梅花易数 · 卦象解读 |
+| ![灵枢原文](docs/demo-4.webp) | ![知识库工具](docs/demo-5.webp) | ![梅花易数](docs/demo-6.webp) |
 
 [🎬 播放完整视频（2 分 35 秒）](https://jangviktor-web.github.io/nihaixia-app/demo.mp4)
 
