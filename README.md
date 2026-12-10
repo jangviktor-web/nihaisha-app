@@ -32,7 +32,7 @@
 
 ## 🎬 演示视频
 
-![演示视频](docs/demo.mp4)
+[🎬 播放演示视频](https://jangviktor-web.github.io/nihaixia-app/demo.mp4)
 
 > 2 分 35 秒实录：问倪师 AI 答「偏头痛怎么办」（少阳经 · 小柴胡汤）、关联医案（生附子）、易经卦象解读。
 
