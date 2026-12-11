@@ -87,6 +87,7 @@ jobs:
           IPA="../app-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-unsigned.ipa"
           zip -qry "$IPA" Payload
           ls -lh "$IPA"
+          test -f "$IPA" || { echo "::error::IPA 未生成"; exit 1; }
           echo "IPA_PATH=$(cd .. && pwd)/app-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-unsigned.ipa" >> "$GITHUB_ENV"
 
       - name: Verify IPA contents
@@ -125,7 +126,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ipa-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}
-          path: build/ios/payload_dir/*.ipa
+          path: build/ios/*.ipa
           retention-days: 14
 
       - name: Upload build log on failure
