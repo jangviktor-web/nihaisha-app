@@ -147,7 +147,7 @@ Key signup paths, screenshots and common errors: [Free model configuration guide
 This release adds no new module — it deepens three existing ones: **diagnostic rules grow from 172 to 230**, **233 original case records are merged in with the four examinations split into their own column**, and **every self-check conclusion can now be verified item by item**.
 
 - **Sharper differentiation**: all 14 clarification groups `kD1`–`kD14` are in place. When two formulas share the same gate, the app now asks the distinguishing question instead of silently taking the first; 21 rules that were unreachable inside the app are live again.
-- **Denser case library**: the four examinations render as 【chief complaint / inquiry / inspection / pulse】, so tongue and pulse findings are no longer pushed out by long histories; card titles are capped at the first sentence plus 20 characters. 15 duplicate groups merged, 119 viewpoint cells filled, all placeholder rows removed.
+- **Denser case library**: the four examinations render as 【chief complaint / inquiry / inspection / pulse】 (827 of 1,444 cases carry this record), so tongue and pulse findings are no longer pushed out by long histories; card titles are capped at the first sentence plus 20 characters. 15 duplicate groups merged, 119 viewpoint cells filled, all placeholder rows removed.
 - **Verifiable conclusions**: every matched symptom opens to show whether it is a required (★) or a reference (Q) signal for each formula; the result page lists comparable Master Ni cases, and the whole result can be pushed into Ask-Ni-Hai-Xia AI as structured four-examination text.
 - **Honest empty state**: retrieval no longer reports "no lecture content" when the index failed to load — it shows the failure reason, the loaded entry count and the actual query terms.
 
@@ -441,6 +441,14 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 | arm64‑v8a | Newer 64-bit phones, smaller |
 | armeabi‑v7a | Older 32-bit devices |
 | x86_64 | Emulators / virtual machines |
+
+<div align="center">
+
+![v1.11.35 case library and four examinations](docs/images/screenshot_v1135_cases.webp)
+
+</div>
+
+Left: **Master Ni case library** — 1,278 usable cases, filterable by year, treatment (formula), disease and view (all / bookmarked / recently viewed); cards show the diagnosis, age and sex, formula and herb counts, formula and outcome. Right: **case detail** — the four examinations occupy their own 13th column and render as 【chief complaint / inquiry / inspection / pulse】, followed by pathogenesis, formula composition and treatment principle.
 
 <details>
 <summary><b>📝 What's new in v1.11.35 and v1.11.33 · Click to expand</b></summary>
