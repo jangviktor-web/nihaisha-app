@@ -560,6 +560,19 @@
 > 歷史版本：V1.11.8（GitHub Release）https://github.com/jangviktor-web/nihaixia-app/releases/tag/V1.11.8
 </details>
    
+### 🍎 iOS：需要 SideStore 自簽安裝（無官方安裝包）
+
+Apple 不允許安裝未簽名 App，所以 iOS 側沒有「點一下就能裝」的包。用你自己的 Apple ID 透過 SideStore 給 IPA 簽一次名即可安裝，**不需要越獄，也不需要每年 ¥688 的開發者帳號**。
+
+| 項 | 說明 |
+|:---|:---|
+| IPA 下載 | [`app-1.11.35-8048-unsigned.ipa`](https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-1.11.35-8048-unsigned.ipa)（27 MB，未簽名） |
+| 完整教學 | **[用 SideStore 在 iPhone 上安裝漢唐中醫](docs/sidestore_guide.md)** —— 圖文分步，含常見報錯處理 |
+| 前置條件 | 一台電腦（Windows / macOS）、傳輸線、一個閒置 Apple ID、iOS 15 以上 |
+| 代價 | 每 7 天在手機上續簽一次（約 1 分鐘）。憑證過期後 App 打不開，但資料不會丟 |
+
+> ⚠️ **不建議給長輩安裝**。7 天不續簽就打不開，讓長輩自己操作不現實。要長期穩定分發，只能走 TestFlight / App Store，需要 Apple Developer Program（¥688/年）。
+
 ### 🔨 方式二：本地從原始碼構建
 
 需預先配置好 Flutter 開發環境（見[快速上手](#-快速上手)）。
