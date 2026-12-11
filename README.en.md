@@ -442,6 +442,9 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 | armeabi‑v7a | Older 32-bit devices |
 | x86_64 | Emulators / virtual machines |
 
+<details>
+<summary><b>📝 What's new in v1.11.35 and v1.11.33 · Click to expand</b></summary>
+
 > **V1.11.35 230 diagnostic rules · 1,278 medical cases · verifiable conclusions** (released 2026-12-03)
 >
 > **1. Diagnostic rules: 172 → 230, all 14 clarification groups complete**
@@ -508,8 +511,10 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 > - All four APK badges showed only their left half — the message segment used a **U+2011 non-breaking hyphen** as separator, so shields could not parse it; replaced with an ASCII `-`. Fixed in all three READMEs; 15 badges verified for a complete `aria-label`.
 > See [Release Notes](release_notes/v1.11.33.md).
 
+</details>
+
 <details>
-<summary><b>Historical changelog (v1.11.33 and earlier)</b></summary>
+<summary><b>Historical changelog (v1.11.32 and earlier)</b></summary>
 
 > **V1.11.32 Ask Master Ni AI (local lecture retrieval + bring-your-own endpoint) · Symptom self-check · In-answer linking · Formula contraindications in context**
 >
