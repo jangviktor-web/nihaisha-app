@@ -570,10 +570,10 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 > **Includes the V1.11.8 healthy-person baseline determination**, the eight-dimension method for true/false cold and heat, the Six-Meridian formula quick-reference typing, and all other historical fixes.
 > Historical versions: V1.11.8 (GitHub Release) https://github.com/jangviktor-web/nihaixia-app/releases/tag/V1.11.8
 </details>
-   
-### 🍎 iOS: requires self-signing (no official package)
 
-Apple refuses unsigned apps, so there is no one-tap iOS package. Sign the IPA once with your own Apple ID — **no jailbreak, no $99/year developer account needed**. Pick a route:
+### 🍎 iOS: not on the App Store — self-sign to install
+
+The iOS package (IPA) ships with every Release from this project, but it is **not on the App Store** — Apple refuses unsigned apps, so there is no one-tap install. Sign the IPA once with your own Apple ID — **no jailbreak, no $99/year developer account needed**. Pick a route:
 
 | Your situation | Use | Guide |
 |:---|:---|:---|

@@ -586,10 +586,10 @@
 > 历史版本：V1.11.8（GitHub Release）https://github.com/jangviktor-web/nihaixia-app/releases/tag/V1.11.8
 
 </details>
-   
-### 🍎 iOS：需要自签安装（无官方安装包）
 
-Apple 不允许安装未签名 App，所以 iOS 侧没有「点一下就能装」的包。用你自己的 Apple ID 签一次名即可安装，**不需要越狱，也不需要每年 ¥688 的开发者账号**。按你手上有没有电脑选一条：
+### 🍎 iOS：未上架 App Store，需自签安装
+
+iOS 的安装包（IPA）由本项目随每次 Release 一同发布，但**未上架 App Store**——Apple 不允许安装未签名 App，所以没有「点一下就能装」的包。用你自己的 Apple ID 签一次名即可安装，**不需要越狱，也不需要每年 ¥688 的开发者账号**。按你手上有没有电脑选一条：
 
 | 你的情况 | 用哪个 | 教程 |
 |:---|:---|:---|
