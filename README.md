@@ -148,7 +148,6 @@
 
 **v1.11.35 辨证规则扩到 230 条 · 医案补到 1278 例 · 自查结论可逐条核对**
 
-![v1.11.35 更新总览](docs/images/screenshot_v1135_overview.webp)
 
 </div>
 
