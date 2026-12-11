@@ -83,8 +83,8 @@ def main() -> int:
             else:
                 ok(f'{f}: 无旧版本链接残留')
 
-        # 3. 新链接数
-        n_new = s.count(f'/download/v{v}/')
+        # 3. 新链接数（只数 4 个 APK；iOS 的 .ipa 直链不计入）
+        n_new = sum(s.count(f'/download/v{v}/app-{a}.apk') for a in ARCH)
         if n_new == len(ARCH):
             ok(f'{f}: 新版本下载链接 {n_new}/{len(ARCH)}')
         else:
