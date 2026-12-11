@@ -582,18 +582,21 @@
 
 </details>
    
-### 🍎 iOS：需要 SideStore 自签安装（无官方安装包）
+### 🍎 iOS：需要自签安装（无官方安装包）
 
-Apple 不允许安装未签名 App，所以 iOS 侧没有「点一下就能装」的包。用你自己的 Apple ID 通过 SideStore 给 IPA 签一次名即可安装，**不需要越狱，也不需要每年 ¥688 的开发者账号**。
+Apple 不允许安装未签名 App，所以 iOS 侧没有「点一下就能装」的包。用你自己的 Apple ID 签一次名即可安装，**不需要越狱，也不需要每年 ¥688 的开发者账号**。按你手上有没有电脑选一条：
 
-| 项 | 说明 |
-|:---|:---|
-| IPA 下载 | [`app-1.11.35-8048-unsigned.ipa`](https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-1.11.35-8048-unsigned.ipa)（27 MB，未签名） |
-| 完整教程 | **[用 SideStore 在 iPhone 上安装汉唐中医](docs/sidestore_guide.md)** —— 图文分步，含常见报错处理 |
-| 前置条件 | 一台电脑（Windows / macOS）、数据线、一个闲置 Apple ID、iOS 15 及以上 |
-| 代价 | 每 7 天在手机上续签一次（约 1 分钟）。证书过期后 App 打不开，但数据不会丢 |
+| 你的情况 | 用哪个 | 教程 |
+|:---|:---|:---|
+| **iOS 27 及以上，没有电脑** | **SideInstaller**（全程在手机上完成） | **[SideInstaller 免电脑教程](docs/sideinstaller_guide.md)** |
+| 有电脑（Windows / macOS） | iloader + SideStore | **[SideStore 安装教程](docs/sidestore_guide.md)** |
+| iOS 17.4 以下 | 不支持 | — |
 
-> ⚠️ **不建议给长辈安装**。7 天不续签就打不开，让老人自己操作不现实。要长期稳定分发，只能走 TestFlight / App Store，需要 Apple Developer Program（¥688/年）。
+- **IPA 下载**：[`app-1.11.35-8048-unsigned.ipa`](https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-1.11.35-8048-unsigned.ipa)（27 MB，未签名）
+- **代价**：每 7 天在手机上续签一次（约 1 分钟）。证书过期后 App 打不开，但数据不会丢
+- **前置**：一个闲置 Apple ID、Wi-Fi（签名全程不能走蜂窝数据）
+
+> ⚠️ **不建议给长辈安装**，7 天不续签就打不开。要长期稳定分发只能走 TestFlight / App Store，需要 Apple Developer Program（¥688/年）。
 
 ### 🔨 方式二：本地从源码构建
 

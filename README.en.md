@@ -566,16 +566,19 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 > Historical versions: V1.11.8 (GitHub Release) https://github.com/jangviktor-web/nihaixia-app/releases/tag/V1.11.8
 </details>
    
-### 🍎 iOS: install via SideStore (no official package)
+### 🍎 iOS: requires self-signing (no official package)
 
-Apple refuses unsigned apps, so there is no one-tap iOS package. Sign the IPA once with your own Apple ID through SideStore — **no jailbreak, no $99/year developer account needed**.
+Apple refuses unsigned apps, so there is no one-tap iOS package. Sign the IPA once with your own Apple ID — **no jailbreak, no $99/year developer account needed**. Pick a route:
 
-| Item | Notes |
-|:---|:---|
-| IPA | [`app-1.11.35-8048-unsigned.ipa`](https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-1.11.35-8048-unsigned.ipa) (27 MB, unsigned) |
-| Full guide | **[Installing HanTang TCM on iPhone with SideStore](docs/sidestore_guide.md)** — step-by-step with troubleshooting |
-| Requires | A computer (Windows / macOS), a USB cable, a spare Apple ID, iOS 15+ |
-| Cost | Re-sign on the phone every 7 days (~1 min). Expiry blocks launching but keeps your data |
+| Your situation | Use | Guide |
+|:---|:---|:---|
+| **iOS 27+, no computer** | **SideInstaller** (everything on the phone) | **[SideInstaller guide, no PC needed](docs/sideinstaller_guide.md)** |
+| Have a computer | iloader + SideStore | **[SideStore guide](docs/sidestore_guide.md)** |
+| iOS below 17.4 | Not supported | — |
+
+- **IPA**: [`app-1.11.35-8048-unsigned.ipa`](https://github.com/jangviktor-web/nihaixia-app/releases/download/v1.11.35/app-1.11.35-8048-unsigned.ipa) (27 MB, unsigned)
+- **Cost**: re-sign on the phone every 7 days (~1 min). Expiry blocks launching but keeps your data
+- **Requires**: a spare Apple ID and Wi-Fi (cellular does not work for signing)
 
 > ⚠️ **Not recommended for elderly family members** — 7 days without re-signing and it will not open. Long-term distribution requires TestFlight / App Store plus an Apple Developer Program membership ($99/year).
 

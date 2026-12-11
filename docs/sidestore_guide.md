@@ -82,26 +82,30 @@ SideStore 做的事，是**用你自己的 Apple ID 给这个 IPA 签一次名**
 
 ---
 
-## 第四步：装 LocalDevVPN 并连接
+## 第四步：配置本地回环（WireGuard + Loopback）
 
-SideStore 靠设备内的本地 VPN 与系统服务通信，**安装、刷新应用时必须让它保持连接**。
+SideStore 靠设备内的一条本地回环与系统服务通信，**安装、刷新应用时必须让它保持开启**。
 
-1. App Store 搜索 **LocalDevVPN** 并安装
-2. 打开它，点 **Connect**，系统会问「允许 VPN 配置」→ 允许，输密码
+> ⚠️ **LocalDevVPN 已在 2026 年 12 月被苹果全球下架**（违反 App 审核指南 2.5.1 / 2.5.2，理由是「提供支持侧载的功能」）。手机里已经装着它的可以继续用、**千万别卸载**——一旦卸载就装不回来了；新装的用户改走 WireGuard。
 
-> 国区 App Store 可能搜不到 LocalDevVPN，需要用非国区 Apple ID 下载。这是目前最常见的一个卡点。
+1. App Store 装 **WireGuard**（免费）
+2. Safari 打开 https://sideinstaller.net/loopback 下载 `Loopback.conf`
+3. WireGuard → 右上角 **+** → **从文件或压缩包创建** → 选「下载」里的 `Loopback.conf`
+4. 打开这条隧道（**Loopback**）
+
+> 这条隧道要由 App 自己应答：SideStore 设置里需打开 **EMProxy (WireGuard) Server**。只开 WireGuard 而不开对应 App，回环是不通的。这也是它只能在 App 前台运行时使用的原因。
 
 ---
 
 ## 第五步：SideStore 登录并完成初始化
 
-1. 确认 LocalDevVPN 处于 Connect 状态
+1. 确认 WireGuard 的 Loopback 开着，且 SideStore 的 EMProxy 服务在运行
 2. 打开 SideStore，用**和 iloader 里完全相同**的那个 Apple ID 登录
 3. 进入底部 **My Apps**
 4. 点 SideStore 自己右侧的 **「7 DAYS」** 计数器，触发一次刷新，完成初始化
 5. 若弹窗问是否撤销旧证书 / 新建证书 → 选 **Yes**（或 Refresh Now）
 
-> 登录报 **80045** 或「数据格式不正确」是常见问题：去 SideStore 设置 → **Anisette Servers** → Refresh Servers → 选 `jkcoxson` → 把 App 从后台彻底划掉再重开（不是切后台，是划掉）。LocalDevVPN 全程保持连接。
+> 登录报 **80045** 或「数据格式不正确」是常见问题：去 SideStore 设置 → **Anisette Servers** → Refresh Servers → 选 `jkcoxson` → 把 App 从后台彻底划掉再重开（不是切后台，是划掉）。Loopback 全程保持开启。
 
 ---
 
@@ -130,7 +134,7 @@ SideStore 靠设备内的本地 VPN 与系统服务通信，**安装、刷新应
 续签流程：
 
 ```
-① 打开 LocalDevVPN → Connect
+① WireGuard 里 Loopback 打开
 ② 打开 SideStore → My Apps
 ③ 点顶部「Refresh All」→ 等它跑完
 ```
@@ -147,7 +151,7 @@ SideStore 里每个 App 右侧都有剩余天数，看到变成 7 DAYS 就成功
 证书没信任，或过期了。回第三步重新信任；如果天数显示为 0，走第七步续签。
 
 **Q：SideStore 登录报 80045 / 数据格式错误？**
-换 Anisette 服务器（设置 → Anisette Servers → 选 jkcoxson），然后把 App 从后台划掉重开。LocalDevVPN 必须连着。
+换 Anisette 服务器（设置 → Anisette Servers → 选 jkcoxson），然后把 App 从后台划掉重开。Loopback 必须开着。
 
 **Q：iloader 识别不到设备？**
 换原装数据线、换 USB 口、重装 iTunes（Windows）、重启电脑和手机。Windows 上一定要装**官网版** iTunes，Microsoft Store 版本有时缺驱动组件。
