@@ -1,0 +1,151 @@
+# 构建 iOS 未签名 IPA（无需 Apple 开发者账号）
+#
+# 触发方式：Actions 页面手动触发（workflow_dispatch）
+#
+# 产物：未签名 ipa（Payload/Runner.app 压缩包），上传为 Actions artifact，
+#      保留 14 天。未签名包**不能直接安装到 iPhone**，用户需自行用
+#      Sideloadly / AltStore 等工具重签（7 天有效期，需电脑）。
+#
+# 要产出「用户点开就能装」的签名 IPA，需配置以下 Secrets 并把
+# SIGN_WITH_CERT 设为 true：
+#   IOS_CERT_P12          : base64 后的 Apple Distribution .p12（含私钥）
+#   IOS_CERT_PASSWORD     : .p12 导出密码
+#   IOS_PROVISION_PROFILE : base64 后的 .mobileprovision
+#   IOS_TEAM_ID           : 10 位 Team ID
+#   IOS_EXPORT_METHOD     : ad-hoc / app-store / development
+# 生成示例：base64 -w0 Certificates.p12
+
+name: Build iOS (unsigned IPA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: '是否走证书签名（需先配置 IOS_* Secrets）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.47.0'
+
+jobs:
+  build:
+    name: Build iOS IPA
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter ${{ env.FLUTTER_VERSION }}
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: Read version from pubspec
+        id: ver
+        run: |
+          RAW=$(grep -m1 '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//')
+          NAME=${RAW%%+*}
+          CODE=${RAW##*+}
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "版本: $NAME ($CODE)"
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Show toolchain
+        run: |
+          flutter --version
+          xcodebuild -version
+          pod --version || echo "CocoaPods 未预装（Flutter 3.29+ 可能走 SwiftPM）"
+
+      - name: Build iOS (no codesign)
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee build_ios.log
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP=build/ios/iphoneos/Runner.app
+          test -d "$APP" || { echo "::error::未找到 $APP"; exit 1; }
+          rm -rf build/ios/payload_dir
+          mkdir -p build/ios/payload_dir/Payload
+          cp -R "$APP" build/ios/payload_dir/Payload/
+          cd build/ios/payload_dir
+          IPA="../app-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-unsigned.ipa"
+          zip -qry "$IPA" Payload
+          ls -lh "$IPA"
+          echo "IPA_PATH=$(cd .. && pwd)/app-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-unsigned.ipa" >> "$GITHUB_ENV"
+
+      - name: Verify IPA contents
+        run: |
+          set -euo pipefail
+          INFO=build/ios/payload_dir/Payload/Runner.app/Info.plist
+          echo "--- 版本 ---"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$INFO"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$INFO"
+          echo "--- Bundle ID ---"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$INFO"
+          echo "--- 显示名 ---"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$INFO"
+          echo "--- 架构 ---"
+          lipo -archs build/ios/payload_dir/Payload/Runner.app/Runner
+          echo "--- 资源体积 ---"
+          du -sh build/ios/payload_dir/Payload/Runner.app/Frameworks/App.framework/flutter_assets || true
+
+      - name: Sign IPA (optional)
+        if: ${{ inputs.sign }}
+        env:
+          IOS_CERT_P12: ${{ secrets.IOS_CERT_P12 }}
+          IOS_CERT_PASSWORD: ${{ secrets.IOS_CERT_PASSWORD }}
+          IOS_PROVISION_PROFILE: ${{ secrets.IOS_PROVISION_PROFILE }}
+          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          IOS_EXPORT_METHOD: ${{ secrets.IOS_EXPORT_METHOD }}
+        run: |
+          if [ -z "${IOS_CERT_P12:-}" ]; then
+            echo "::error::已勾选签名但 IOS_CERT_P12 未配置，请在仓库 Secrets 中补齐证书"
+            exit 1
+          fi
+          echo "::notice::签名分支尚未启用（等 Apple 开发者证书到位后在此实现 keychain 导入 + xcodebuild -exportArchive）"
+          exit 1
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}
+          path: build/ios/payload_dir/*.ipa
+          retention-days: 14
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-ios
+          path: build_ios.log
+          retention-days: 7
+
+      - name: Summary
+        if: success()
+        run: |
+          {
+            echo "## iOS 构建完成（未签名）"
+            echo ""
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| 版本 | ${{ steps.ver.outputs.name }} (${{ steps.ver.outputs.code }}) |"
+            echo "| 产物 | $(basename "$IPA_PATH") |"
+            echo "| 大小 | $(du -h "$IPA_PATH" | cut -f1) |"
+            echo "| 安装 | ❌ 未签名，需 Sideloadly / AltStore 重签 |"
+          } >> "$GITHUB_STEP_SUMMARY"
