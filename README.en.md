@@ -159,6 +159,14 @@ This release adds no new module — it deepens three existing ones: **diagnostic
 
 Left to right: 1) **What's new dialog** — after installing a build with a new version number, the app lists every change from `changelog.json` instead of a bare "up to date". 2) **Self-check result** — Zhizhu Tang pattern; each basis chip opens to show which formulas that symptom decides, and the button at the bottom carries the structured four examinations straight into Ask-Ni-Hai-Xia AI. 3) **Knowledge home** — the six-meridian cards state the core pulse pattern and the expected recovery window.
 
+<div align="center">
+
+![v1.11.35 case library and four examinations](docs/images/screenshot_v1135_cases.webp)
+
+</div>
+
+Left: **Master Ni case library** — 1,278 usable cases, filterable by year, treatment (formula), disease and view (all / bookmarked / recently viewed); cards show the diagnosis, age and sex, formula and herb counts, formula and outcome. Right: **case detail** — the four examinations occupy their own 13th column and render as 【chief complaint / inquiry / inspection / pulse】, followed by pathogenesis, formula composition and treatment principle.
+
 <details>
 <summary><b>📁 Screenshots for v1.11.34 and earlier (click to expand)</b></summary>
 
@@ -441,14 +449,6 @@ From left to right: ① **Daily Chinese almanac · Zodiac clash** — the day's 
 | arm64‑v8a | Newer 64-bit phones, smaller |
 | armeabi‑v7a | Older 32-bit devices |
 | x86_64 | Emulators / virtual machines |
-
-<div align="center">
-
-![v1.11.35 case library and four examinations](docs/images/screenshot_v1135_cases.webp)
-
-</div>
-
-Left: **Master Ni case library** — 1,278 usable cases, filterable by year, treatment (formula), disease and view (all / bookmarked / recently viewed); cards show the diagnosis, age and sex, formula and herb counts, formula and outcome. Right: **case detail** — the four examinations occupy their own 13th column and render as 【chief complaint / inquiry / inspection / pulse】, followed by pathogenesis, formula composition and treatment principle.
 
 <details>
 <summary><b>📝 What's new in v1.11.35 and v1.11.33 · Click to expand</b></summary>
